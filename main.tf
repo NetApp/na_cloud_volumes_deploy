@@ -32,6 +32,6 @@ resource "netapp-cloudmanager_cvo_aws" "aws_cvo_terraform" {
   subnet_id = var.cvo_subnet_id
   vpc_id = var.cvo_vpc_id
   svm_password = var.cvo_svm_password
-  client_id = netapp-cloudmanager_connector_aws.aws-connector-terraform.client_id
+  client_id = netapp-cloudmanager_connector_aws.aws-connector-terraform[0].client_id
   writing_speed_state = var.cvo_writing_speed_state
 }
