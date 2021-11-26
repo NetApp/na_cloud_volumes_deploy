@@ -7,6 +7,10 @@ variable "aws_connector_deploy_bool" {
   type = bool
 }
 
+variable "aws_connector_client_id" {
+  description = "ID of AWS Connector instance"
+}
+
 variable "aws_connector_name" {
   description = "Name of the AWS Connector"
 }
