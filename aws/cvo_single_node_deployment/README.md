@@ -1,38 +1,44 @@
-## Terraform Templates for deployment of NetApp CVO on AWS
-This section contains various Terraform configuration files to deploy/configure NetApp CVO (Cloud Volumes ONTAP) on AWS (Amazon Web Services).
+## Terraform configuration files for deployment of NetApp CVO (Single Node Instance) on AWS
+This section contains various Terraform configuration files to deploy/configure single node NetApp CVO (Cloud Volumes ONTAP) on AWS (Amazon Web Services).
 
 Terraform Documentation: https://registry.terraform.io/providers/NetApp/netapp-cloudmanager/latest/docs
 
 ## Procedure
 In order to run the template:
 1. Clone the repository.
-    ```$git clone <repo-name>```
-2. Navigate to the desired folder
-  ```$cd na_terraform_cvo/aws/<deployment_type>```
-3. Configure AWS credentials from the CLI.
-  ```
-  $aws configure
 
-  > AWS Access Key ID [None]: accesskey
-  > AWS Secret Access Key [None]: secretkey
-  > Default region name [None]: us-west-2
-  > Default output format [None]:
-  ```
+    ```git clone <repo-name>```
+2. Navigate to the desired folder
+
+    ```cd na_cvo_deploy/aws/cvo_single_node_deployment/```
+3. Configure AWS credentials from the CLI.
+    ```
+    aws configure
+
+    > AWS Access Key ID [None]: accesskey
+    > AWS Secret Access Key [None]: secretkey
+    > Default region name [None]: us-west-2
+    > Default output format [None]:
+    ```
 4. Edit the terraform.tfvars variable file.
       + You can choose to deploy the connector by setting the variable "aws_connector_deploy_bool" value to true/false.
-      + Variable file for HA deployment will have certain extra variables as mentioned in the respective variable file.
 
 5. Initialize the Terraform repository to install all the pre-requisites and prepare for deployment.
-  ```$terraform init```
+
+    ```terraform init```
 6. Verify the terraform files using terraform validate command.
-  ```$terraform validate```
+
+    ```terraform validate```
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
-  ```$terraform plan```
+
+    ```terraform plan```
 8. Run the deployment
-  ```$terraform apply```
+
+    ```terraform apply```
 
 To delete the deployment
-  ```$terraform destroy```
+
+    ```terraform destroy```
 
 ## Recipies:
 
@@ -64,30 +70,6 @@ This template will deploy a single NetApp CVO instance into the designated AWS s
 | `cvo_vpc_id` | String | (Optional) The VPC ID where the working environment will be created. If this argument isn't provided, the VPC will be calculated by using the provided subnet ID. |
 | `cvo_svm_password` | String | (Required) The admin password for Cloud Volumes ONTAP. |
 | `cvo_writing_speed_state` | String | (Optional) The write speed setting for Cloud Volumes ONTAP: ['NORMAL','HIGH']. The default is 'NORMAL'. |
-
-
-### HA
-This template will deploy NetApp CVO instances in HA Pair as per the designated AWS subnet. As part of this process, an IAM EC2 Role will be used to provide the CVO instances with the correct credentials and security policy based on the sizing and design choices in the Terraform variables.
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `cvo_is_ha` | Bool | (Optional) Indicate whether the working environment is an HA pair or not [true, false]. The default is false. |
-| `cvo_name ` | String | (Required) The name of the Cloud Volumes ONTAP working environment. |
-| `cvo_region` | String | (Required) The region where the working environment will be created. |
-| `cvo_node1_subnet_id` | String | (Required) The subnet id where the first node will be created. |
-| `cvo_node2_subnet_id` | String | (Required) The subnet id where the second node will be created. |
-| `cvo_vpc_id` | String | (Optional) The VPC ID where the working environment will be created. If this argument isn't provided, the VPC will be calculated by using the provided subnet ID. |
-| `cvo_svm_password` | String | (Required) The admin password for Cloud Volumes ONTAP. |
-| `cvo_failover_mode` | String | (Optional) For HA, the failover mode for the HA pair: ['PrivateIP', 'FloatingIP']. 'PrivateIP' is for a single availability zone and 'FloatingIP' is for multiple availability zones. |
-| `cvo_mediator_subnet_id` | String | (Optional) For HA, the subnet ID of the mediator. |
-| `cvo_mediator_key_pair_name` | String | (Optional) For HA, the key pair name for the mediator instance. |
-| `cvo_cluster_floating_ip` | String | (Optional) For HA FloatingIP, the cluster management floating IP address. |
-| `cvo_data_floating_ip` | String | (Optional) For HA FloatingIP, the data floating IP address. |
-| `cvo_data_floating_ip2` | String | (Optional) For HA FloatingIP, the data floating IP address. |
-| `cvo_svm_floating_ip` | String | (Optional) For HA FloatingIP, the SVM management floating IP address. |
-| `cvo_route_table_ids` | List | (Optional) For HA FloatingIP, the list of route table IDs that will be updated with the floating IPs. |
-
-
 
 
 ## License
