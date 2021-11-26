@@ -6,31 +6,33 @@ Terraform Documentation: https://registry.terraform.io/providers/NetApp/netapp-c
 ## Procedure
 In order to run the template:
 1. Clone the repository.
-    ```git clone <repo-name>```
+    ```$git clone <repo-name>```
 2. Navigate to the desired folder
-  ```cd na_terraform_cvo/aws/<deployment_type>```
+  ```$cd na_terraform_cvo/aws/<deployment_type>```
 3. Configure AWS credentials from the CLI.
-  ```aws configure
-      AWS Access Key ID [None]: accesskey
-      AWS Secret Access Key [None]: secretkey
-      Default region name [None]: us-west-2
-      Default output format [None]:
+  ```
+  $aws configure
+
+  > AWS Access Key ID [None]: accesskey
+  > AWS Secret Access Key [None]: secretkey
+  > Default region name [None]: us-west-2
+  > Default output format [None]:
   ```
 4. Edit the terraform.tfvars variable file.
       + You can choose to deploy the connector by setting the variable "aws_connector_deploy_bool" value to true/false.
       + Variable file for HA deployment will have certain extra variables as mentioned in the respective variable file.
 
 5. Initialize the Terraform repository to install all the pre-requisites and prepare for deployment.
-  ```terraform init```
+  ```$terraform init```
 6. Verify the terraform files using terraform validate command.
-  ```terraform validate```
+  ```$terraform validate```
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
-  ```terraform plan```
+  ```$terraform plan```
 8. Run the deployment
-  ```terraform apply```
+  ```$terraform apply```
 
 To delete the deployment
-  ```terraform destroy```
+  ```$terraform destroy```
 
 ## Recipies:
 
