@@ -14,7 +14,8 @@ In order to run the template:
       AWS Access Key ID [None]: accesskey
       AWS Secret Access Key [None]: secretkey
       Default region name [None]: us-west-2
-      Default output format [None]:```
+      Default output format [None]:
+  ```
 4. Edit the terraform.tfvars variable file.
       + You can choose to deploy the connector by setting the variable "aws_connector_deploy_bool" value to true/false.
       + Variable file for HA deployment will have certain extra variables as mentioned in the respective variable file.
