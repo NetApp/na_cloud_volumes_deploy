@@ -1,10 +1,5 @@
 variable "location" {
-  description = "The Azure location where all resources in this example should be created."
-
-  validation {
-    condition     = length(var.location) <= 16 
-    error_message = "The project tag must be no more than 16 characters, and only contain letters, numbers, and hyphens."
-  }
+  description = "Azure Region"
 }
 
 variable "prefix" {
@@ -61,4 +56,8 @@ variable "az_netapp_vol_security_style" {
 
 variable "az_netapp_vol_storage_quota" {
   description = "Enter the Storage quota in GB for the new netapp volume"
+}
+
+variable "anf_create" {
+  
 }
