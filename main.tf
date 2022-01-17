@@ -4,6 +4,7 @@ locals {
     selected_case = lookup(var.options, var.choice, "Choice '(${var.choice})' not found in options!")
     anf_create = local.selected_case == "Azure ANF"? true:false
     aws_sn_create = local.selected_case == "AWS CVO Single Node"? true:false
+    anf_dp_create = local.selected_case == "Azure ANF Data Protection"? true:false
 }
 
 module "anf" {
@@ -26,13 +27,46 @@ module "anf" {
     az_netapp_vol_storage_quota = 100
 }
 
+module "anf_dp" {
+    source = ".//azure/anf_dp"
+    anf_dp_create = local.anf_dp_create
+    
+    location = "East US 2"
+    alt_location = "East US"
+    prefix = "example"
+    az_vnet_primary_address_space = "10.0.0.0/16"
+    az_vnet_secondary_address_space = "172.30.136.0/27"
+    az_subnet_primary_address_prefix = "10.0.1.0/24"
+    az_subnet_secondary_address_prefix = "172.30.136.0/27"
+    az_volume_path_primary = "my-unique-file-path"
+    az_volume_path_secondary = "my-unique-file-path-1"
+    az_capacity_pool_size_primary = 4
+    az_capacity_pool_size_secondary = 4
+    vnet_primary_creation_bool = false
+    vnet_secondary_creation_bool = false
+    subnet_primary_creation_bool = false
+    subnet_secondary_creation_bool = false
+    primary_subnet_id_for_anf_vol = "/subscriptions/398e471c-3b42-4ae7-9b59-ce5bb5e6108d/resourceGroups/balaanf/providers/Microsoft.Network/virtualNetworks/aro-vnet/subnets/trident-subnet"
+    secondary_subnet_id_for_anf_vol = "/subscriptions/398e471c-3b42-4ae7-9b59-ce5bb5e6108d/resourceGroups/HCLARMVNET2RG/providers/Microsoft.Network/virtualNetworks/HCLMaxDataEast/subnets/MaxDataEast_ANF_Subnet01"
+    az_netapp_pool_service_level_primary = "Premium"
+    az_netapp_pool_service_level_secondary = "Premium"
+    az_netapp_vol_service_level_primary = "Premium"
+    az_netapp_vol_service_level_secondary = "Premium"
+    az_netapp_vol_protocol_primary = "NFSv4.1"
+    az_netapp_vol_protocol_secondary = "NFSv4.1"
+    az_netapp_vol_storage_quota_primary = 100
+    az_netapp_vol_storage_quota_secondary = 100
+    dp_replication_frequency = "10minutes"
+    
+}
+
 
 module "aws_sn" {
     source = ".//aws/cvo_single_node_deployment"
     aws_sn_create = local.aws_sn_create
     
     #refresh token
-    refresh_token = "refresh roken"
+    refresh_token = "w6jNIux4E9tIJ1UPR0_gW9BiD4LLwjMV6ayVgbVqgnrl8"
 
     #connector details
     aws_connector_deploy_bool = true

@@ -20,6 +20,7 @@ resource "azurerm_resource_group" "example" {
 
 resource "azurerm_virtual_network" "example" {
   count = var.vnet_creation_bool && var.anf_create ? 1:0
+  #count = var.vnet_creation_bool ? 1:0
   name                = "${var.prefix}-virtualnetwork"
   location            = azurerm_resource_group.example[0].location
   resource_group_name = azurerm_resource_group.example[0].name
@@ -28,6 +29,7 @@ resource "azurerm_virtual_network" "example" {
 
 resource "azurerm_subnet" "example" {
   count = var.subnet_creation_bool && var.anf_create ? 1:0
+  #count = var.subnet_creation_bool ? 1:0
   name                 = "${var.prefix}-subnet"
   resource_group_name  = azurerm_resource_group.example[0].name
   virtual_network_name = azurerm_virtual_network.example[0].name
