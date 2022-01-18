@@ -3,11 +3,14 @@ variable "options" {
         "1" = "AWS CVO Single Node",
         "2" = "AWS CVO HA",
         "3" = "AWS FSX",
-        "4" = "Azure CVO Single Node",
-        "5" = "Azure CVO HA",
-        "6" = "Azure ANF",
-        "7" = "GCP CVO Single Node",
-        "8" = "GCP CVO HA"
+        "4" = "AWS CVS"
+        "5" = "Azure CVO Single Node",
+        "6" = "Azure CVO HA",
+        "7" = "Azure ANF",
+        "8" = "Azure ANF Data Protection"
+        "9" = "GCP CVO Single Node",
+        "10" = "GCP CVO HA",
+        "11" = "GCP CVS"
     }
   
 }

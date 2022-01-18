@@ -17,7 +17,7 @@ variable "az_subnet_address_prefix" {
 }
 
 variable "az_volume_path" {
-  description = "path used to create voume"
+  description = "path used to create volume"
 }
 
 variable "az_capacity_pool_size" {

@@ -1,5 +1,5 @@
 #refresh token
-refresh_token = "refresh roken"
+refresh_token = "w6jNIux4E9tIJ1UPR0_gW9BiD4LLwjMV6ayVgbVqgnrl8"
 
 #connector details
 aws_connector_deploy_bool = true

@@ -12,6 +12,7 @@ provider "netapp-cloudmanager" {
 
 resource "netapp-cloudmanager_connector_aws" "aws-connector-terraform" {
   count = var.aws_connector_deploy_bool && var.aws_sn_create ? 1:0
+  #count = var.aws_connector_deploy_bool ? 1:0
   provider = netapp-cloudmanager
   name = var.aws_connector_name
   region = var.aws_connector_region
@@ -27,6 +28,7 @@ resource "netapp-cloudmanager_connector_aws" "aws-connector-terraform" {
 
 locals {
   connector_client_id = var.aws_connector_deploy_bool && var.aws_sn_create ? netapp-cloudmanager_connector_aws.aws-connector-terraform[0].client_id : var.aws_connector_client_id
+  #connector_client_id = var.aws_connector_deploy_bool ? netapp-cloudmanager_connector_aws.aws-connector-terraform[0].client_id : var.aws_connector_client_id
 }
 
 resource "netapp-cloudmanager_cvo_aws" "aws_cvo_terraform" {
