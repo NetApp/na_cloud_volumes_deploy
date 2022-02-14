@@ -47,4 +47,5 @@ resource "netapp-cloudmanager_cvo_aws" "aws_cvo_terraform" {
   data_floating_ip2 = var.cvo_data_floating_ip2
   svm_floating_ip = var.cvo_svm_floating_ip
   route_table_ids = var.cvo_route_table_ids
+  license_type = var.cvo_license_type
 }
