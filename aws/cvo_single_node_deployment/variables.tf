@@ -76,3 +76,6 @@ variable "cvo_writing_speed_state" {
   description = "CVO Writing speed state"
 }
 
+variable "aws_sn_create" {
+  
+}
