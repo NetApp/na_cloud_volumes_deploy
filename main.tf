@@ -4,7 +4,12 @@ locals {
     selected_case = lookup(var.options, var.choice, "Choice '(${var.choice})' not found in options!")
     anf_create = local.selected_case == "Azure ANF"? true:false
     aws_sn_create = local.selected_case == "AWS CVO Single Node"? true:false
-    anf_dp_create = local.selected_case == "Azure ANF Data Protection"? true:false
+    anf_data_protection_create = local.selected_case == "Azure ANF Data Protection"? true:false
+    anf_dual_protocol_create = local.selected_case == "Azure ANF Dual Protocol"? true:false
+    anf_vol_snap_create = local.selected_case == "Azure ANF Volume from Snapshot"? true:false
+    #az_cvo_single_node = local.selected_case == "Azure CVO Single Node"? true:false
+    #az_cvo_ha = local.selected_case == "Azure CVO HA"? true:false
+    #gcp_cvs_create = local.selected_case == "GCP CVS"? true:false
 }
 
 module "anf" {
@@ -19,7 +24,7 @@ module "anf" {
     az_capacity_pool_size = 4
     vnet_creation_bool = false
     subnet_creation_bool = false
-    subnet_id_for_anf_vol = "/subscriptions/398e471c-3b42-4ae7-9b59-ce5bb5e6108d/resourceGroups/balaanf/providers/Microsoft.Network/virtualNetworks/aro-vnet/subnets/trident-subnet"
+    subnet_id_for_anf_vol = "subnet-id-here"
     az_netapp_pool_service_level = "Premium"
     az_netapp_vol_service_level = "Premium"
     az_netapp_vol_protocol = "NFSv4.1"
@@ -27,9 +32,9 @@ module "anf" {
     az_netapp_vol_storage_quota = 100
 }
 
-module "anf_dp" {
-    source = ".//azure/anf_dp"
-    anf_dp_create = local.anf_dp_create
+module "anf_data_protection" {
+    source = ".//azure/anf_data_protection"
+    anf_data_protection_create = local.anf_data_protection_create
     
     location = "East US 2"
     alt_location = "East US"
@@ -46,8 +51,8 @@ module "anf_dp" {
     vnet_secondary_creation_bool = false
     subnet_primary_creation_bool = false
     subnet_secondary_creation_bool = false
-    primary_subnet_id_for_anf_vol = "/subscriptions/398e471c-3b42-4ae7-9b59-ce5bb5e6108d/resourceGroups/balaanf/providers/Microsoft.Network/virtualNetworks/aro-vnet/subnets/trident-subnet"
-    secondary_subnet_id_for_anf_vol = "/subscriptions/398e471c-3b42-4ae7-9b59-ce5bb5e6108d/resourceGroups/HCLARMVNET2RG/providers/Microsoft.Network/virtualNetworks/HCLMaxDataEast/subnets/MaxDataEast_ANF_Subnet01"
+    primary_subnet_id_for_anf_vol = "subnet-id-here"
+    secondary_subnet_id_for_anf_vol = "subnet-id-here"
     az_netapp_pool_service_level_primary = "Premium"
     az_netapp_pool_service_level_secondary = "Premium"
     az_netapp_vol_service_level_primary = "Premium"
@@ -60,13 +65,135 @@ module "anf_dp" {
     
 }
 
+module "anf_dual_protocol" {
+    source = ".//azure/anf_dual_protocol"
+    anf_dual_protocol_create = local.anf_dual_protocol_create
+    
+    location = var.location
+    prefix = "example"
+    az_vnet_address_space = "10.0.0.0/16"
+    az_subnet_address_prefix = "10.0.1.0/24"
+    az_volume_path = "my-unique-file-path"
+    az_capacity_pool_size = 4
+    vnet_creation_bool = false
+    subnet_creation_bool = false
+    subnet_id_for_anf_vol = "subnet-id-here"
+    az_netapp_pool_service_level = "Standard"
+    az_netapp_vol_service_level = "Standard"
+    az_netapp_vol_protocol1 = "CIFS"
+    az_netapp_vol_protocol2 = "NFSv3"
+    az_netapp_vol_storage_quota = 100
+    smb_server_username = "pmcadmin"
+    smb_server_password = "test123"
+    smb_server_name = "SMBSERVER"
+    smb_dns_servers = "10.2.0.4"
+}
+
+module "anf_volume_from_snapshot" {
+    source = ".//azure/anf_volume_from_snapshot"
+    anf_vol_snap_create = local.anf_vol_snap_create
+    
+    location = var.location
+    prefix = "example"
+    az_vnet_address_space = "10.0.0.0/16"
+    az_subnet_address_prefix = "10.0.1.0/24"
+    az_volume_path = "my-unique-file-path"
+    az_capacity_pool_size = 4
+    vnet_creation_bool = false
+    subnet_creation_bool = false
+    subnet_id_for_anf_vol = "subnet-id-here"
+    az_netapp_pool_service_level = "Standard"
+    az_netapp_vol_service_level = "Standard"
+    az_netapp_vol_protocol = "NFSv3"
+    az_netapp_vol_storage_quota = 100
+    snapshot_id = "snapshot-id-here"
+}
+
+/*
+module "az_cvo_single_node_deployment" {
+    source = ".//azure/az_cvo_single_node_deployment"
+
+    az_cvo_single_node = local.az_cvo_single_node
+
+    refresh_token = "refresh-token-here"
+
+    az_connector_name = "TFConnectorAzure"
+    az_connector_location = "eastus2"
+    az_connector_subscription_id = "Connector-subscription-id"
+    az_connector_company = "NetApp"
+    az_connector_resource_group = "Resource-group-here"
+    az_connector_subnet_id = "Subnet1"
+    az_connector_vnet_id = "vnet-id-here"
+    az_connector_network_security_group_name = "vnet-security-group=here"
+    az_connector_associate_public_ip_address = false
+    az_connector_account_id = "connector-account-id-here"
+    az_connector_admin_password = "connector-password-here"
+    az_connector_admin_username = "connector-username-here"
+
+    az_cvo_name = "CVO_name"
+    az_cvo_location = "eastus2"
+    az_cvo_subscription_id = "CVO_subscription_id"
+    az_cvo_subnet_id = "Subnet1"
+    az_cvo_vnet_id = "vnet-id-here"
+    az_cvo_vnet_resource_group = "vnet-security-group-here"
+    az_cvo_data_encryption_type = "AZURE"
+    az_cvo_storage_type = "Premium_LRS"
+    az_cvo_svm_password = "SVM-password-here"
+    az_cvo_workspace_id = "workspace-id-here"
+    az_cvo_capacity_tier = "Blob"
+    az_cvo_writing_speed_state = "NORMAL"
+    az_cvo_ontap_version = "latest"
+    az_cvo_instance_type = "Standard_E4s_v3"
+    az_cvo_license_type = "azure-cot-explore-paygo"
+    az_cvo_nss_account = "NSS-account-here"
+}
+
+module "az_cvo_ha_deployment" {
+    source = ".//azure/az_cvo_ha_deployment"
+
+    az_cvo_ha = local.az_cvo_ha
+
+    refresh_token = "refresh-token-here"
+
+    az_connector_name = "TFConnectorAzureHA"
+    az_connector_location = "eastus2"
+    az_connector_subscription_id = "subscription-id-here"
+    az_connector_company = "NetApp"
+    az_connector_resource_group = "resource-group-here"
+    az_connector_subnet_id = "Subnet1"
+    az_connector_vnet_id = "vnet-id-here"
+    az_connector_network_security_group_name = "security-group-here"
+    az_connector_associate_public_ip_address = false
+    az_connector_account_id = "account-id-here"
+    az_connector_admin_password = "password-here"
+    az_connector_admin_username = "username-here"
+
+    az_cvo_name = "TerraformCVOAzureHA"
+    az_cvo_location = "eastus2"
+    az_cvo_subscription_id = "subscription-id-here"
+    az_cvo_subnet_id = "Subnet1"
+    az_cvo_vnet_id = "vnet-id-here"
+    az_cvo_vnet_resource_group = "resource-group-here"
+    az_cvo_data_encryption_type = "AZURE"
+    az_cvo_storage_type = "Premium_LRS"
+    az_cvo_svm_password = "svm-password-here"
+    az_cvo_workspace_id = "workspace-id-here"
+    az_cvo_capacity_tier = "Blob"
+    az_cvo_writing_speed_state = "NORMAL"
+    az_cvo_ontap_version = "latest"
+    az_cvo_instance_type = "Standard_DS4_v2"
+    az_cvo_license_type = "azure-ha-cot-standard-paygo"
+    az_cvo_nss_account = "nss-account-here"
+    
+}
+*/
 
 module "aws_sn" {
     source = ".//aws/cvo_single_node_deployment"
     aws_sn_create = local.aws_sn_create
     
     #refresh token
-    refresh_token = "w6jNIux4E9tIJ1UPR0_gW9BiD4LLwjMV6ayVgbVqgnrl8"
+    refresh_token = "refresh-token-here"
 
     #connector details
     aws_connector_deploy_bool = true
@@ -95,11 +222,8 @@ module "aws_sn" {
     cvo_writing_speed_state = "NORMAL"
 
 }
-
-output "anf_create" {
-    value = local.anf_create
-}
-
-output "aws_sn_create" {
-    value = local.aws_sn_create
-}
+/*
+module "gcp_cvs" {
+    source = ".//gcp/gcp_cvs"
+    gcp_cvs_create = local.gcp_cvs_create
+}*/

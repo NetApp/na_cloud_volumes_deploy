@@ -7,10 +7,12 @@ variable "options" {
         "5" = "Azure CVO Single Node",
         "6" = "Azure CVO HA",
         "7" = "Azure ANF",
-        "8" = "Azure ANF Data Protection"
-        "9" = "GCP CVO Single Node",
-        "10" = "GCP CVO HA",
-        "11" = "GCP CVS"
+        "8" = "Azure ANF Data Protection",
+        "9" = "Azure ANF Dual Protocol",
+        "10" = "Azure ANF Volume from Snapshot",
+        "11" = "GCP CVO Single Node",
+        "12" = "GCP CVO HA",
+        "13" = "GCP CVS"
     }
   
 }
