@@ -1,4 +1,4 @@
-ariable "refresh_token" {
+variable "refresh_token" {
   description = "The refresh token from NetApp cloud manager."
 }
 

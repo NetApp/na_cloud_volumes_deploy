@@ -68,9 +68,6 @@ locals {
 
 resource "azurerm_netapp_volume" "example" {
   count = var.anf_create ? 1:0
-  lifecycle {
-    prevent_destroy = true
-  }
 
   name                       = "${var.prefix}-netappvolume"
   location                   = azurerm_resource_group.example[0].location
