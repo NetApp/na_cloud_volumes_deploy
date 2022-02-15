@@ -1,4 +1,4 @@
-# na_terraform_anf
+# na_terraform_anf_dual_protocol
 Terraform template to deploy Azure Netapp Files (ANF) volume with dual protocol on Microsoft Azure from scratch.
 
 ## License 
@@ -9,7 +9,7 @@ Note that there are certain restrictions around producing and/or sharing any der
 Copyright: 2021 NetApp Inc.  
 
 
-## Terraform Template for Azure Netapp Files (ANF)
+## Terraform Template for Azure Netapp Files (ANF) Dual Protocol
 This is an archive of Terraform configuration files to deploy Azure Netapp Files (ANF) with dual protocol using Terraform. 
 
 These templates use "azurerm" terraform provider.
@@ -36,7 +36,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "=2.46.0"
+      version = "=2.81.0"
     }
   }
 }
@@ -49,7 +49,7 @@ In order to run the template:
 1. Clone the repository.
     ```git clone <repo-name>```
 2. Navigate to the desired folder
-  ```cd na_anf_deploy``
+  ```cd na_cloud_volumes_deploy```
 3. Login to your Azure CLI (Azure CLI must be installed). 
   ```az login```
 4. Edit the terraform.tfvars variable file.
@@ -64,6 +64,7 @@ In order to run the template:
   ```terraform plan```
 8. Run the deployment
   ```terraform apply```
+9. Provide ```9``` as the value for variable ```choice```
   
 To delete the deployment
   ```terraform destroy```
@@ -71,7 +72,7 @@ To delete the deployment
 ## Recipies: 
 
 ### Single Node Instance
-This template will deploy a single ANF Volume into the designated Azure subnet. 
+This template will deploy a single ANF Volume with dual protocol enabled into the designated Azure subnet. 
 
 | Name | Type | Description |
 | --- | --- | --- |

@@ -36,7 +36,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "=2.46.0"
+      version = "=2.81.0"
     }
   }
 }
@@ -49,7 +49,7 @@ In order to run the template:
 1. Clone the repository.
     ```git clone <repo-name>```
 2. Navigate to the desired folder
-  ```cd na_anf_deploy``
+  ```cd na_cloud_volumes_deploy```
 3. Login to your Azure CLI (Azure CLI must be installed). 
   ```az login```
 4. Edit the terraform.tfvars variable file.
@@ -64,6 +64,7 @@ In order to run the template:
   ```terraform plan```
 8. Run the deployment
   ```terraform apply```
+9. Provide ```7``` as the value for variable ```choice```
   
 To delete the deployment
   ```terraform destroy```
