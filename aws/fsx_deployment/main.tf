@@ -12,7 +12,7 @@ provider "netapp-cloudmanager" {
 }
 
 resource "netapp-cloudmanager_connector_aws" "aws-connector-terraform" {
-  count = var.aws_connector_deploy_bool ? 1:0
+  count = var.aws_connector_deploy_bool && var.aws_fsx_create ? 1:0
   provider = netapp-cloudmanager
   name =  var.aws_connector_name
   region = var.aws_connector_region
@@ -27,6 +27,7 @@ resource "netapp-cloudmanager_connector_aws" "aws-connector-terraform" {
 }
 
 resource "netapp-cloudmanager_aws_fsx" "aws-fsx" {
+  count = var.aws_ha_create ? 1:0
   provider = netapp-cloudmanager
   name = var.fsx_name
   region = var.fsx_region

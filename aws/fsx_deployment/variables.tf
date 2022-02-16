@@ -92,4 +92,6 @@ variable "fsx_cloudmanager_aws_credential_name" {
   description = "Netapp Cloudmanager Credential Name for FSx Deployment"
 }
 
+variable "aws_fsx_create" {
 
+}

@@ -4,6 +4,8 @@ locals {
     selected_case = lookup(var.options, var.choice, "Choice '(${var.choice})' not found in options!")
     anf_create = local.selected_case == "Azure ANF"? true:false
     aws_sn_create = local.selected_case == "AWS CVO Single Node"? true:false
+    aws_ha_create = local.selected_case == "AWS CVO HA"? true:false
+    aws_fsx_create = local.selected_case == "AWS FSX"? true:false
     anf_data_protection_create = local.selected_case == "Azure ANF Data Protection"? true:false
     anf_dual_protocol_create = local.selected_case == "Azure ANF Dual Protocol"? true:false
     anf_vol_snap_create = local.selected_case == "Azure ANF Volume from Snapshot"? true:false
@@ -15,7 +17,7 @@ locals {
 module "anf" {
     source = ".//azure/anf"
     anf_create = local.anf_create
-    
+
     location = var.location
     prefix = "example"
     az_vnet_address_space = "10.0.0.0/16"
@@ -35,7 +37,7 @@ module "anf" {
 module "anf_data_protection" {
     source = ".//azure/anf_data_protection"
     anf_data_protection_create = local.anf_data_protection_create
-    
+
     location = "East US 2"
     alt_location = "East US"
     prefix = "example"
@@ -62,13 +64,13 @@ module "anf_data_protection" {
     az_netapp_vol_storage_quota_primary = 100
     az_netapp_vol_storage_quota_secondary = 100
     dp_replication_frequency = "10minutes"
-    
+
 }
 
 module "anf_dual_protocol" {
     source = ".//azure/anf_dual_protocol"
     anf_dual_protocol_create = local.anf_dual_protocol_create
-    
+
     location = var.location
     prefix = "example"
     az_vnet_address_space = "10.0.0.0/16"
@@ -92,7 +94,7 @@ module "anf_dual_protocol" {
 module "anf_volume_from_snapshot" {
     source = ".//azure/anf_volume_from_snapshot"
     anf_vol_snap_create = local.anf_vol_snap_create
-    
+
     location = var.location
     prefix = "example"
     az_vnet_address_space = "10.0.0.0/16"
@@ -190,14 +192,14 @@ module "az_cvo_ha_deployment" {
     az_cvo_instance_type = "Standard_E4s_v3"
     az_cvo_license_type = "azure-cot-explore-paygo"
     az_cvo_nss_account = "account"
-    
+
 }
 
 
 module "aws_sn" {
     source = ".//aws/cvo_single_node_deployment"
     aws_sn_create = local.aws_sn_create
-    
+
     #refresh token
     refresh_token = "refresh-token-here"
 
@@ -226,6 +228,91 @@ module "aws_sn" {
     cvo_vpc_id = "vpc_id"
     cvo_svm_password = "password"
     cvo_writing_speed_state = "NORMAL"
+
+}
+
+module "aws_ha" {
+    source = ".//aws/cvo_ha_deployment"
+    aws_ha_create = local.aws_ha_create
+
+    #refresh token
+    refresh_token = "<refresh-token>"
+
+    #connector details
+    aws_connector_deploy_bool = true
+
+    #if aws_connector_deploy_bool is set to false
+    aws_connector_client_id = "<client_id>"
+
+    #if aws_connector_deploy_bool is set to true
+    aws_connector_name = "<aws_connector_name>"
+    aws_connector_region = "<aws_region>"
+    aws_connector_key_name = "<key_pair_name>"
+    aws_connector_company = "NetApp"
+    aws_connector_instance_type = "<aws_instance_type>"
+    aws_connector_subnet_id = "<subnet_id>"
+    aws_connector_security_group_id = "<security_group_id>"
+    aws_connector_iam_instance_profile_name = "<IAM_instance_profile>"
+    aws_connector_account_id = "<Netapp_cloudmanager_account_id>"
+    aws_connector_public_ip_bool = false
+
+    #cvo details
+    cvo_name = "<cvo_name>"
+    cvo_region = "<aws_region>"
+    cvo_is_ha = true
+    cvo_failover_mode = "<failover_mode>"
+    cvo_node1_subnet_id = "<node1_subnet_id>"
+    cvo_node2_subnet_id = "<node2_subnet_id>"
+    cvo_mediator_subnet_id = "<mediator_subnet_id>"
+    cvo_mediator_key_pair_name = "<key_pair_name>"
+    cvo_cluster_floating_ip = "<cluster_floating_ip>"
+    cvo_data_floating_ip = "<data_floating_ip>"
+    cvo_data_floating_ip2 = "<data_floating_ip2>"
+    cvo_svm_floating_ip = "<svm_floating_ip"
+    cvo_route_table_ids = ["<route_table_ids"]
+    cvo_vpc_id = "<vpc_id>"
+    cvo_svm_password = "<cvo_svm_password>"
+    cvo_license_type = "<license_type>"
+
+}
+
+module "aws_fsx" {
+    source = ".//aws/fsx_deployment"
+    aws_fsx_create = local.aws_fsx_create
+
+    #refresh token
+    refresh_token = "<refresh-token>"
+
+    #connector details
+    aws_connector_deploy_bool = true
+
+    #if aws_connector_deploy_bool is set to false
+    aws_connector_client_id = "<client_id>"
+
+    #if aws_connector_deploy_bool is set to true
+    aws_connector_name = "<connector_name>"
+    aws_connector_region = "<region_name>"
+    aws_connector_key_name = "<key_name>"
+    aws_connector_company = "NetApp"
+    aws_connector_instance_type = "<aws_instance_type>"
+    aws_connector_subnet_id = "<subnet_id>"
+    aws_connector_security_group_id = "<security_group_id>"
+    aws_connector_iam_instance_profile_name = "<IAM_instance_profile>"
+    aws_connector_account_id = "<Netapp_cloudmanager_account_id>"
+    aws_connector_public_ip_bool = false
+
+    #fsx details
+    fsx_name = "<fsx_instance_name>"
+    fsx_region = "<region_name>"
+    fsx_primary_subnet_id = "<primary_subnet_id>"
+    fsx_secondary_subnet_id = "<secondary_subnet_id>"
+    fsx_account_id = "<Netapp_cloudmanager_account_id>"
+    fsx_workspace_id = "<Netapp_cloudmanager_workspace_id>"
+    fsx_admin_password = "<fsx_admin_password>"
+    fsx_throughput_capacity = "<thoughput_capacity>"
+    fsx_storage_capacity_size = "<storage_capacity_size>"
+    fsx_storage_capacity_size_unit = "<storage_capacity_size_unit>"
+    fsx_cloudmanager_aws_credential_name = "<fsx_cloudmanager_aws_credential_name>"
 
 }
 /*
