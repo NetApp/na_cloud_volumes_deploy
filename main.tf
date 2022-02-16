@@ -7,8 +7,8 @@ locals {
     anf_data_protection_create = local.selected_case == "Azure ANF Data Protection"? true:false
     anf_dual_protocol_create = local.selected_case == "Azure ANF Dual Protocol"? true:false
     anf_vol_snap_create = local.selected_case == "Azure ANF Volume from Snapshot"? true:false
-    #az_cvo_single_node = local.selected_case == "Azure CVO Single Node"? true:false
-    #az_cvo_ha = local.selected_case == "Azure CVO HA"? true:false
+    az_cvo_single_node = local.selected_case == "Azure CVO Single Node"? true:false
+    az_cvo_ha = local.selected_case == "Azure CVO HA"? true:false
     #gcp_cvs_create = local.selected_case == "GCP CVS"? true:false
 }
 
@@ -109,43 +109,46 @@ module "anf_volume_from_snapshot" {
     snapshot_id = "snapshot-id-here"
 }
 
-/*
+
 module "az_cvo_single_node_deployment" {
     source = ".//azure/az_cvo_single_node_deployment"
 
     az_cvo_single_node = local.az_cvo_single_node
 
-    refresh_token = "refresh-token-here"
+    refresh_token = "token"
 
     az_connector_name = "TFConnectorAzure"
     az_connector_location = "eastus2"
-    az_connector_subscription_id = "Connector-subscription-id"
+    az_connector_subscription_id = "id"
     az_connector_company = "NetApp"
-    az_connector_resource_group = "Resource-group-here"
+    az_connector_resource_group = "rg"
     az_connector_subnet_id = "Subnet1"
-    az_connector_vnet_id = "vnet-id-here"
-    az_connector_network_security_group_name = "vnet-security-group=here"
+    az_connector_vnet_id = "vnet"
+    az_connector_network_security_group_name = "sg"
     az_connector_associate_public_ip_address = false
-    az_connector_account_id = "connector-account-id-here"
-    az_connector_admin_password = "connector-password-here"
-    az_connector_admin_username = "connector-username-here"
+    az_connector_account_id = "account-id"
+    az_connector_admin_password = "pwd"
+    az_connector_admin_username = "uname"
 
-    az_cvo_name = "CVO_name"
+    az_tenant_id = "tenant-id"
+    az_application_id = "app-id"
+    az_application_key = "app-key"
+
+    az_cvo_name = "TerraformCVOAzure"
     az_cvo_location = "eastus2"
-    az_cvo_subscription_id = "CVO_subscription_id"
     az_cvo_subnet_id = "Subnet1"
-    az_cvo_vnet_id = "vnet-id-here"
-    az_cvo_vnet_resource_group = "vnet-security-group-here"
+    az_cvo_vnet_id = "vnet"
+    az_cvo_vnet_resource_group = "rg"
     az_cvo_data_encryption_type = "AZURE"
     az_cvo_storage_type = "Premium_LRS"
-    az_cvo_svm_password = "SVM-password-here"
-    az_cvo_workspace_id = "workspace-id-here"
+    az_cvo_svm_password = "pwd"
+    az_cvo_workspace_id = "workspace"
     az_cvo_capacity_tier = "Blob"
     az_cvo_writing_speed_state = "NORMAL"
     az_cvo_ontap_version = "latest"
     az_cvo_instance_type = "Standard_E4s_v3"
     az_cvo_license_type = "azure-cot-explore-paygo"
-    az_cvo_nss_account = "NSS-account-here"
+    az_cvo_nss_account = "account"
 }
 
 module "az_cvo_ha_deployment" {
@@ -153,40 +156,43 @@ module "az_cvo_ha_deployment" {
 
     az_cvo_ha = local.az_cvo_ha
 
-    refresh_token = "refresh-token-here"
+    refresh_token = "token"
 
-    az_connector_name = "TFConnectorAzureHA"
+    az_connector_name = "TFConnectorAzure"
     az_connector_location = "eastus2"
-    az_connector_subscription_id = "subscription-id-here"
+    az_connector_subscription_id = "id"
     az_connector_company = "NetApp"
-    az_connector_resource_group = "resource-group-here"
+    az_connector_resource_group = "rg"
     az_connector_subnet_id = "Subnet1"
-    az_connector_vnet_id = "vnet-id-here"
-    az_connector_network_security_group_name = "security-group-here"
+    az_connector_vnet_id = "vnet"
+    az_connector_network_security_group_name = "sg"
     az_connector_associate_public_ip_address = false
-    az_connector_account_id = "account-id-here"
-    az_connector_admin_password = "password-here"
-    az_connector_admin_username = "username-here"
+    az_connector_account_id = "account-id"
+    az_connector_admin_password = "pwd"
+    az_connector_admin_username = "uname"
 
-    az_cvo_name = "TerraformCVOAzureHA"
+    az_tenant_id = "tenant-id"
+    az_application_id = "app-id"
+    az_application_key = "app-key"
+
+    az_cvo_name = "TerraformCVOAzure"
     az_cvo_location = "eastus2"
-    az_cvo_subscription_id = "subscription-id-here"
     az_cvo_subnet_id = "Subnet1"
-    az_cvo_vnet_id = "vnet-id-here"
-    az_cvo_vnet_resource_group = "resource-group-here"
+    az_cvo_vnet_id = "vnet"
+    az_cvo_vnet_resource_group = "rg"
     az_cvo_data_encryption_type = "AZURE"
     az_cvo_storage_type = "Premium_LRS"
-    az_cvo_svm_password = "svm-password-here"
-    az_cvo_workspace_id = "workspace-id-here"
+    az_cvo_svm_password = "pwd"
+    az_cvo_workspace_id = "workspace"
     az_cvo_capacity_tier = "Blob"
     az_cvo_writing_speed_state = "NORMAL"
     az_cvo_ontap_version = "latest"
-    az_cvo_instance_type = "Standard_DS4_v2"
-    az_cvo_license_type = "azure-ha-cot-standard-paygo"
-    az_cvo_nss_account = "nss-account-here"
+    az_cvo_instance_type = "Standard_E4s_v3"
+    az_cvo_license_type = "azure-cot-explore-paygo"
+    az_cvo_nss_account = "account"
     
 }
-*/
+
 
 module "aws_sn" {
     source = ".//aws/cvo_single_node_deployment"

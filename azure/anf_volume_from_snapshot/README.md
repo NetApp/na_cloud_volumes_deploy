@@ -1,4 +1,4 @@
-# na_terraform_anf
+# na_terraform_anf_vol_from_snapshot
 Terraform template to deploy Azure Netapp Files (ANF) volume using a snapshot on Microsoft Azure from scratch.
 
 ## License 
@@ -9,7 +9,7 @@ Note that there are certain restrictions around producing and/or sharing any der
 Copyright: 2021 NetApp Inc.  
 
 
-## Terraform Template for Azure Netapp Files (ANF)
+## Terraform Template for Azure Netapp Files (ANF) Volume from Snapshot
 This is an archive of Terraform configuration files to deploy Azure Netapp Files (ANF) using a snapshot via Terraform. 
 
 These templates use "azurerm" terraform provider.
@@ -36,7 +36,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "=2.46.0"
+      version = "=2.81.0"
     }
   }
 }
@@ -49,10 +49,10 @@ In order to run the template:
 1. Clone the repository.
     ```git clone <repo-name>```
 2. Navigate to the desired folder
-  ```cd na_anf_deploy``
+  ```cd na_cloud_volumes_deploy``
 3. Login to your Azure CLI (Azure CLI must be installed). 
   ```az login```
-4. Edit the terraform.tfvars variable file.
+4. Edit the variables under ```anf_volume_from_snapshot``` module within the root ```main.tf``` file.   
       + You can choose to deploy the ANF volume using an existing vnet and subnet by setting the variable "vnet_creation_bool" and "subnet_creation_bool" value to false and supplying the "subnet_id_for_anf_vol". You can also set those values to true and create a new vnet and subnet in which case, the subnet ID will automatically be taken from the newly created subnet.
       
 
@@ -64,6 +64,7 @@ In order to run the template:
   ```terraform plan```
 8. Run the deployment
   ```terraform apply```
+9. Provide ```10``` as the value for variable choice
   
 To delete the deployment
   ```terraform destroy```
