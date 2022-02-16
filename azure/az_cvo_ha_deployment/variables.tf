@@ -1,5 +1,5 @@
 
-variable "az_cvo_single_node" {
+variable "az_cvo_ha" {
   
 }
 
