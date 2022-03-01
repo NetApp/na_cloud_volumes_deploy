@@ -5,7 +5,7 @@ variable "location" {
 variable "prefix" {
   description = "The prefix used for all resources used by this NetApp Volume"
 
-  
+
 }
 
 variable "az_vnet_address_space" {
@@ -58,6 +58,5 @@ variable "az_netapp_vol_storage_quota" {
   description = "Enter the Storage quota in GB for the new netapp volume"
 }
 
-variable "anf_create" {
-  
-}
+#variable "anf_create" {
+#}

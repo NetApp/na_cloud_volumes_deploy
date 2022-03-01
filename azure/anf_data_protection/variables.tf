@@ -5,7 +5,7 @@ variable "location" {
 variable "prefix" {
   description = "The prefix used for all resources used by this NetApp Volume"
 
-  
+
 }
 
 variable "az_vnet_primary_address_space" {
@@ -101,9 +101,8 @@ variable "az_netapp_vol_storage_quota_secondary" {
   description = "Enter the secondary Storage quota in GB for the new netapp volume"
 }
 
-variable "anf_data_protection_create" {
-  
-}
+#variable "anf_data_protection_create" {
+#}
 
 variable "dp_replication_frequency" {
   description = "Enter the frequency of CRR required"
