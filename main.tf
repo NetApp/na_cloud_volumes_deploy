@@ -303,8 +303,4 @@ module "aws_fsx" {
     fsx_cloudmanager_aws_credential_name = var.fsx_cloudmanager_aws_credential_name
 
 }
-/*
-module "gcp_cvs" {
-    source = ".//gcp/gcp_cvs"
-    gcp_cvs_create = local.gcp_cvs_create
-}*/
+
