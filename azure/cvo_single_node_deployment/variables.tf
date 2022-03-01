@@ -1,8 +1,4 @@
 
-variable "az_cvo_single_node" {
-  
-}
-
 variable "refresh_token" {
     description = "The refresh token of NetApp cloud manager. This can be generated from netapp Cloud Central."
 }

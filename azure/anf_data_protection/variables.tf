@@ -1,11 +1,9 @@
-variable "location" {
+variable "az_location" {
   description = "Azure Region"
 }
 
-variable "prefix" {
+variable "az_prefix" {
   description = "The prefix used for all resources used by this NetApp Volume"
-
-
 }
 
 variable "az_vnet_primary_address_space" {
@@ -40,31 +38,31 @@ variable "az_capacity_pool_size_secondary" {
   description = "Enter the size in Tb for the secondary netapp capacity pool"
 }
 
-variable "vnet_primary_creation_bool" {
+variable "az_vnet_primary_creation_bool" {
   description = "Do you want to create a new primary vnet?"
   type = bool
 }
 
-variable "vnet_secondary_creation_bool" {
+variable "az_vnet_secondary_creation_bool" {
   description = "Do you want to create a new secondary vnet?"
   type = bool
 }
 
-variable "subnet_primary_creation_bool" {
+variable "az_subnet_primary_creation_bool" {
   description = "Do you want to create a new primary Subnet?"
   type = bool
 }
 
-variable "subnet_secondary_creation_bool" {
+variable "az_subnet_secondary_creation_bool" {
   description = "Do you want to create a new secondary Subnet?"
   type = bool
 }
 
-variable "primary_subnet_id_for_anf_vol" {
+variable "az_primary_subnet_id_for_anf_vol" {
   description = "Enter the primary Subnet ID needed for creating ANF volume"
 }
 
-variable "secondary_subnet_id_for_anf_vol" {
+variable "az_secondary_subnet_id_for_anf_vol" {
   description = "Enter the secondary Subnet ID needed for creating ANF volume"
 }
 
@@ -101,13 +99,10 @@ variable "az_netapp_vol_storage_quota_secondary" {
   description = "Enter the secondary Storage quota in GB for the new netapp volume"
 }
 
-#variable "anf_data_protection_create" {
-#}
-
-variable "dp_replication_frequency" {
+variable "az_dp_replication_frequency" {
   description = "Enter the frequency of CRR required"
 }
 
-variable "alt_location" {
+variable "az_alt_location" {
   description = "The Azure location where the secondary volume will be created."
 }

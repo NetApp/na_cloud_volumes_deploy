@@ -12,7 +12,6 @@ provider "netapp-cloudmanager" {
 }
 
 resource "netapp-cloudmanager_connector_azure" "cl-occm-azure" {
-  count = var.az_cvo_single_node ? 1:0
   provider = netapp-cloudmanager
   name = var.az_connector_name
   location = var.az_connector_location
@@ -29,8 +28,7 @@ resource "netapp-cloudmanager_connector_azure" "cl-occm-azure" {
 }
 
 resource "null_resource" "azure-creds" {
-  count = var.az_cvo_single_node ? 1:0
-  depends_on = [netapp-cloudmanager_connector_azure.cl-occm-azure[0]]
+  depends_on = [netapp-cloudmanager_connector_azure.cl-occm-azure]
   provisioner "local-exec" {
       command = <<EOT
        str=`az rest -m get --header "Accept=application/json" -u 'https://management.azure.com/subscriptions/${var.az_connector_subscription_id}/resourceGroups/${var.az_connector_resource_group}/providers/Microsoft.Compute/virtualMachines/${var.az_connector_name}?api-version=2021-11-01' | jq -r .properties.networkProfile.networkInterfaces | jq -r '.[].id'`
@@ -45,7 +43,6 @@ EOT
 
 resource "netapp-cloudmanager_cvo_azure" "cl-azure" {
   depends_on = [null_resource.azure-creds]
-  count = var.az_cvo_single_node ? 1:0
   provider = netapp-cloudmanager
   name = var.az_cvo_name
   location = var.az_cvo_location
@@ -56,7 +53,7 @@ resource "netapp-cloudmanager_cvo_azure" "cl-azure" {
   data_encryption_type = var.az_cvo_data_encryption_type
   storage_type = var.az_cvo_storage_type
   svm_password = var.az_cvo_svm_password
-  client_id = netapp-cloudmanager_connector_azure.cl-occm-azure[0].client_id
+  client_id = netapp-cloudmanager_connector_azure.cl-occm-azure.client_id
   workspace_id = var.az_cvo_workspace_id
   capacity_tier = var.az_cvo_capacity_tier
   writing_speed_state = var.az_cvo_writing_speed_state

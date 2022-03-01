@@ -1,11 +1,9 @@
-variable "location" {
+variable "az_location" {
   description = "Azure Region"
 }
 
-variable "prefix" {
+variable "az_prefix" {
   description = "The prefix used for all resources used by this NetApp Volume"
-
-  
 }
 
 variable "az_vnet_address_space" {
@@ -24,17 +22,17 @@ variable "az_capacity_pool_size" {
   description = "Enter the size in Tb for the netapp capacity pool"
 }
 
-variable "vnet_creation_bool" {
+variable "az_vnet_creation_bool" {
   description = "Do you want to create a new vnet?"
   type = bool
 }
 
-variable "subnet_creation_bool" {
+variable "az_subnet_creation_bool" {
   description = "Do you want to create a new Subnet?"
   type = bool
 }
 
-variable "subnet_id_for_anf_vol" {
+variable "az_subnet_id_for_anf_vol" {
   description = "Enter the Subnet ID needed for creating ANF volume"
 }
 
@@ -58,22 +56,19 @@ variable "az_netapp_vol_storage_quota" {
   description = "Enter the Storage quota in GB for the new netapp volume"
 }
 
-variable "anf_dual_protocol_create" {
-  
-}
 
-variable "smb_server_username" {
+variable "az_smb_server_username" {
   description = "Username to create ActiveDirectory object"
 }
 
-variable "smb_server_password" {
+variable "az_smb_server_password" {
   description = "User password to create ActiveDirectory object"
 }
 
-variable "smb_server_name" {
+variable "az_smb_server_name" {
   description = "Server Name to create ActiveDirectory object."
 }
 
-variable "smb_dns_servers" {
+variable "az_smb_dns_servers" {
   description = "DNS Server IP to create ActiveDirectory object."
 }
