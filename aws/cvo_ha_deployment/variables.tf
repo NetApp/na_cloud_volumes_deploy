@@ -60,7 +60,7 @@ variable "cvo_region" {
   description = "Region for NetApp CVO"
 }
 
-variabel "cvo_is_ha"{
+variable "cvo_is_ha"{
   description = "Do you want to deploy CVO in HA pair?"
   type = bool
 }
@@ -113,3 +113,11 @@ variable "cvo_vpc_id" {
 variable "cvo_svm_password" {
   description = "CVO SVM Password"
 }
+
+variable "cvo_license_type" {
+  description = "CVO License Type"
+}
+
+#variable "aws_ha_create" {
+
+#}

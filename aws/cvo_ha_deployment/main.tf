@@ -11,6 +11,7 @@ provider "netapp-cloudmanager" {
 }
 
 resource "netapp-cloudmanager_connector_aws" "aws-connector-terraform" {
+  #count = var.aws_connector_deploy_bool && var.aws_ha_create ? 1:0
   count = var.aws_connector_deploy_bool ? 1:0
   provider = netapp-cloudmanager
   name = var.aws_connector_name
@@ -26,10 +27,12 @@ resource "netapp-cloudmanager_connector_aws" "aws-connector-terraform" {
 }
 
 locals {
+  #connector_client_id = var.aws_connector_deploy_bool && var.aws_ha_create ? netapp-cloudmanager_connector_aws.aws-connector-terraform[0].client_id : var.aws_connector_client_id
   connector_client_id = var.aws_connector_deploy_bool ? netapp-cloudmanager_connector_aws.aws-connector-terraform[0].client_id : var.aws_connector_client_id
 }
 
 resource "netapp-cloudmanager_cvo_aws" "aws_cvo_terraform" {
+  #count = var.aws_ha_create ? 1:0
   provider = netapp-cloudmanager
   name = var.cvo_name
   region = var.cvo_region
@@ -47,4 +50,5 @@ resource "netapp-cloudmanager_cvo_aws" "aws_cvo_terraform" {
   data_floating_ip2 = var.cvo_data_floating_ip2
   svm_floating_ip = var.cvo_svm_floating_ip
   route_table_ids = var.cvo_route_table_ids
+  license_type = var.cvo_license_type
 }

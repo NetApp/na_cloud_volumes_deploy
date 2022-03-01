@@ -1,5 +1,5 @@
-# na_cvo_deploy
-Collection of Terraform configuration files to deploy NetApp CVO on AWS.
+# na_cloud_volumes_deploy
+Collection of Terraform configuration files to deploy NetApp Cloud Volumes (CVO, CVS, FSx, ANF) on Public Cloud Platforms (AWS, Microsoft Azure, GCP).
 
 ## License
 By accessing, downloading, installing or using the content in this repository, you agree the terms of the License laid out in License file.
@@ -8,19 +8,20 @@ Note that there are certain restrictions around producing and/or sharing any der
 
 Copyright: 2021 NetApp Inc.
 
-## Terraform Configuration Files for NetApp CVO
-This is an archive of Terraform configuration files to deploy NetApp CVO (Cloud Volumes ONTAP) on AWS using Terraform.
+## Terraform Configuration Files for NetApp Cloud Volumes
+This is an archive of Terraform configuration files to deploy NetApp Cloud Volumes on Public Clouds using Terraform.
 
-These configuration files use NetApp cloud manager terraform provider and cloud terraform providers for AWS.
+These configuration files use NetApp cloud manager terraform provider and cloud terraform providers for AWS, Azure and GCP.
 
 ## Folder Contents
-**AWS:** This folder contains various deployment and configuration scenarios for NetApp CVO on AWS.  
+**AWS:** This folder contains various deployment and configuration scenarios for NetApp Cloud Volumes on AWS.  
+**azure:** This folder contains various deployment and configuration scenarios for NetApp Cloud Volumes on Microsoft Azure.  
 
 
 ## Requirements
 1. Terraform >= 0.13
 2. Cloud Manager Account
-3. Cloud Provider Account – AWS
+3. Cloud Provider Account – AWS, Azure
 4. Host machine (any OS supported by Terraform)
 
 ## Provider documentation
