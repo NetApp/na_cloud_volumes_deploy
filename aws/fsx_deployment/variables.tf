@@ -91,5 +91,3 @@ variable "fsx_storage_capacity_size_unit" {
 variable "fsx_cloudmanager_aws_credential_name" {
   description = "Netapp Cloudmanager Credential Name for FSx Deployment"
 }
-
-

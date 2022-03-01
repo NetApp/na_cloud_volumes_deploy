@@ -117,3 +117,7 @@ variable "cvo_svm_password" {
 variable "cvo_license_type" {
   description = "CVO License Type"
 }
+
+#variable "aws_ha_create" {
+
+#}

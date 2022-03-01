@@ -1,8 +1,4 @@
 
-variable "az_cvo_ha" {
-  
-}
-
 variable "refresh_token" {
     description = "The refresh token of NetApp cloud manager. This can be generated from netapp Cloud Central."
 }
@@ -124,5 +120,5 @@ variable "az_application_id" {
 }
 
 variable "az_application_key" {
-    description = "Application Key of the application/service principal registered in Azure." 
+    description = "Application Key of the application/service principal registered in Azure."
 }
