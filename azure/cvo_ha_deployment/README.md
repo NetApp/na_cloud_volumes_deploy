@@ -54,16 +54,15 @@ In order to run the template:
   ```cd na_cloud_volumes_deploy```
 3. Login to your Azure CLI (Azure CLI must be installed). 
   ```az login```
-4. Edit the variables under ```az_cvo_single_node_deployment``` module within the root ```main.tf``` file.      
+4. Update the variables in ```vars\azure_cvo_ha_deployment.tfvars```.     
 5. Initialize the Terraform repository to install all the pre-requisites and prepare for deployment.
   ```terraform init```
 6. Verify the terraform files using terraform validate command.
   ```terraform validate```
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
-  ```terraform plan```
+  ```terraform plan -target="module.az_cvo_ha_deployment" -var-file="vars\azure_cvo_ha_deployment.tfvars"```
 8. Run the deployment
-  ```terraform apply```
-9. Provide ```6``` as the value for variable choice
+  ```terraform apply -target="module.az_cvo_ha_deployment" -var-file="vars\azure_cvo_ha_deployment.tfvars"```
 
 To delete the deployment
   ```terraform destroy```
