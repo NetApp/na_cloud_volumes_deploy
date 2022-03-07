@@ -49,22 +49,36 @@ Read more on provider version control.
 ## Procedure
 In order to run the template:
 1. Clone the repository.
+   
     ```git clone <repo-name>```
+
 2. Navigate to the desired folder
+   
   ```cd na_cloud_volumes_deploy```
+
 3. Login to your Azure CLI (Azure CLI must be installed). 
+   
   ```az login```
+
 4. Update the variables in ```vars\azure_cvo_ha_deployment.tfvars```.     
 5. Initialize the Terraform repository to install all the pre-requisites and prepare for deployment.
+   
   ```terraform init```
+
 6. Verify the terraform files using terraform validate command.
+   
   ```terraform validate```
+
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
+   
   ```terraform plan -target="module.az_cvo_ha_deployment" -var-file="vars\azure_cvo_ha_deployment.tfvars"```
+
 8. Run the deployment
+   
   ```terraform apply -target="module.az_cvo_ha_deployment" -var-file="vars\azure_cvo_ha_deployment.tfvars"```
 
 To delete the deployment
+
   ```terraform destroy```
 
 ## Recipies: 
