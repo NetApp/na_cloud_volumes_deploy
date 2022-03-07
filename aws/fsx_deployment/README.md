@@ -20,7 +20,7 @@ In order to run the template:
     > Default region name [None]: us-west-2
     > Default output format [None]:
     ```
-4. Edit the terraform.tfvars variable file.
+4. Update the variable values in ```vars/aws_fsx_deployment.tfvars```
       + You can choose to deploy the connector by setting the variable "aws_connector_deploy_bool" value to true/false.
 
 5. Initialize the Terraform repository to install all the pre-requisites and prepare for deployment.
@@ -31,10 +31,10 @@ In order to run the template:
     ```terraform validate```
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
 
-    ```terraform plan```
+    ```terraform plan -target="module.aws_fsx" -var-file="vars/aws_fsx_deployment.tfvars"```
 8. Run the deployment
 
-    ```terraform apply```
+    ```terraform apply -target="module.aws_fsx" -var-file="vars/aws_fsx_deployment.tfvars"```
 
 To delete the deployment
 

@@ -46,5 +46,24 @@ terraform {
 Read more on provider version control.
 
 
+## Running Specific Modules
+
+Here's a link to each specific module's implementation process:
+
+### AWS
+
+***AWS CVO Single Node Deployment:*** [a relative link](aws/cvo_single_node_deployment/README.md)
+***AWS CVO HA Deployment:*** [a relative link](aws/cvo_ha_deployment/README.md)
+***AWS FSx Deployment:*** [a relative link](aws/fsx_deployment/README.md)
+
+### Azure
+
+***ANF Deployment:*** [a relative link](azure/anf/README.md)
+***ANF Data Protection:*** [a relative link](azure/anf_data_protection/README.md)
+***ANF Dual Protocol:*** [a relative link](azure/anf_dual_protocol/README.md)
+***ANF Volume from Snapshot:*** [a relative link](azure/anf_dual_protocol/README.md)
+***Azure CVO Single Node Deployment:*** [a relative link](azure/cvo_single_node_deployment/README.md)
+***Azure CVO HA Deployment:*** [a relative link](azure/cvo_ha_deployment/README.md)
+
 ## Author Information
 NetApp Solutions Engineering Team
