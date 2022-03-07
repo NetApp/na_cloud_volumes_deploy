@@ -37,7 +37,6 @@ In order to run the template:
     ```terraform apply -target="module.aws_sn" -var-file="vars/aws_cvo_single_node_deployment.tfvars"```
 
 To delete the deployment
-
     ```terraform destroy```
 
 ## Recipies:

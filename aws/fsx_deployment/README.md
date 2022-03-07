@@ -37,7 +37,6 @@ In order to run the template:
     ```terraform apply -target="module.aws_fsx" -var-file="vars/aws_fsx_deployment.tfvars"```
 
 To delete the deployment
-
     ```terraform destroy```
 
 ## Recipies:
