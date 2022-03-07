@@ -52,18 +52,25 @@ Here's a link to each specific module's implementation process:
 
 ### AWS
 
-***AWS CVO Single Node Deployment:*** [a relative link](aws/cvo_single_node_deployment/README.md)
-***AWS CVO HA Deployment:*** [a relative link](aws/cvo_ha_deployment/README.md)
-***AWS FSx Deployment:*** [a relative link](aws/fsx_deployment/README.md)
+***AWS CVO Single Node Deployment:*** [aws/cvo_single_node_deployment/README.md](aws/cvo_single_node_deployment/README.md)
+
+***AWS CVO HA Deployment:*** [aws/cvo_ha_deployment/README.md](aws/cvo_ha_deployment/README.md)
+
+***AWS FSx Deployment:*** [aws/fsx_deployment/README.md](aws/fsx_deployment/README.md)
 
 ### Azure
 
-***ANF Deployment:*** [a relative link](azure/anf/README.md)
-***ANF Data Protection:*** [a relative link](azure/anf_data_protection/README.md)
-***ANF Dual Protocol:*** [a relative link](azure/anf_dual_protocol/README.md)
-***ANF Volume from Snapshot:*** [a relative link](azure/anf_dual_protocol/README.md)
-***Azure CVO Single Node Deployment:*** [a relative link](azure/cvo_single_node_deployment/README.md)
-***Azure CVO HA Deployment:*** [a relative link](azure/cvo_ha_deployment/README.md)
+***ANF Deployment:*** [azure/anf/README.md](azure/anf/README.md)
+
+***ANF Data Protection:*** [azure/anf_data_protection/README.md](azure/anf_data_protection/README.md)
+
+***ANF Dual Protocol:*** [azure/anf_dual_protocol/README.md](azure/anf_dual_protocol/README.md)
+
+***ANF Volume from Snapshot:*** [azure/anf_dual_protocol/README.md](azure/anf_dual_protocol/README.md)
+
+***Azure CVO Single Node Deployment:*** [azure/cvo_single_node_deployment/README.md](azure/cvo_single_node_deployment/README.md)
+
+***Azure CVO HA Deployment:*** [azure/cvo_ha_deployment/README.md](azure/cvo_ha_deployment/README.md)
 
 ## Author Information
 NetApp Solutions Engineering Team
