@@ -52,7 +52,7 @@ In order to run the template:
   ```cd na_cloud_volumes_deploy```
 3. Login to your Azure CLI (Azure CLI must be installed).
   ```az login```
-4. Edit the variables under ```anf_dual_protocol``` module within the root ```main.tf``` file.   
+4. Update the variable values in ```vars/azure_anf_dual_protocol.tfvars```.
       + You can choose to deploy the ANF volume using an existing vnet and subnet by setting the variable "vnet_creation_bool" and "subnet_creation_bool" value to false and supplying the "subnet_id_for_anf_vol". You can also set those values to true and create a new vnet and subnet in which case, the subnet ID will automatically be taken from the newly created subnet.
 
 
@@ -61,10 +61,9 @@ In order to run the template:
 6. Verify the terraform files using terraform validate command.
   ```terraform validate```
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
-  ```terraform plan```
+  ```terraform plan -target="module.anf_dual_protocol" -var-file="vars/azure_anf_dual_protocol.tfvars"```
 8. Run the deployment
-  ```terraform apply```
-9. Provide ```9``` as the value for variable ```choice```
+  ```terraform apply -target="module.anf_dual_protocol" -var-file="vars/azure_anf_dual_protocol.tfvars"```
 
 To delete the deployment
   ```terraform destroy```
