@@ -6,7 +6,7 @@ By accessing, downloading, installing or using the content in this repository, y
 
 Note that there are certain restrictions around producing and/or sharing any derivative works with the content in this repository. Please make sure you read the terms of the License before using the content. If you do not agree to all of the terms, do not access, download or use the content in this repository.
 
-Copyright: 2021 NetApp Inc.  
+Copyright: 2022 NetApp Inc.  
 
 
 ## Terraform Template for Azure Netapp Files (ANF) Volume from Snapshot
@@ -48,11 +48,11 @@ Read more on provider version control.
 In order to run the template:
 1. Clone the repository.
    
-    ```git clone <repo-name>```
+    ```git clone https://github.com/NetApp-Automation/na_cloud_volumes_automation.git```
 
 2. Navigate to the desired folder
    
-    ```cd na_cloud_volumes_deploy``
+    ```cd na_cloud_volumes_deploy\anf_volume_from_snapshot```
 
 3. Login to your Azure CLI (Azure CLI must be installed).
    
@@ -72,11 +72,11 @@ In order to run the template:
 
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
    
-    ```terraform plan -target="module.anf_volume_from_snapshot" -var-file="vars/azure_anf_volume_from_snapshot.tfvars"```
+    ```terraform plan```
 
 8. Run the deployment
    
-    ```terraform apply -target="module.anf_volume_from_snapshot" -var-file="vars/azure_anf_volume_from_snapshot.tfvars"```
+    ```terraform apply```
 
 To delete the deployment
 
