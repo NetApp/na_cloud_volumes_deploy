@@ -1,4 +1,4 @@
-# na_cloud_volumes_deploy
+# na_cloud_volumes_automation
 Collection of Terraform configuration files to deploy NetApp Cloud Volumes (CVO, CVS, FSx, ANF) on Public Cloud Platforms (AWS, Microsoft Azure, GCP).
 
 ## License
@@ -6,7 +6,7 @@ By accessing, downloading, installing or using the content in this repository, y
 
 Note that there are certain restrictions around producing and/or sharing any derivative works with the content in this repository. Please make sure you read the terms of the License before using the content. If you do not agree to all of the terms, do not access, download or use the content in this repository.
 
-Copyright: 2021 NetApp Inc.
+Copyright: 2022 NetApp Inc.
 
 ## Terraform Configuration Files for NetApp Cloud Volumes
 This is an archive of Terraform configuration files to deploy NetApp Cloud Volumes on Public Clouds using Terraform.
@@ -15,7 +15,7 @@ These configuration files use NetApp cloud manager terraform provider and cloud 
 
 ## Folder Contents
 **AWS:** This folder contains various deployment and configuration scenarios for NetApp Cloud Volumes on AWS.  
-**azure:** This folder contains various deployment and configuration scenarios for NetApp Cloud Volumes on Microsoft Azure.  
+**Azure:** This folder contains various deployment and configuration scenarios for NetApp Cloud Volumes on Microsoft Azure.  
 
 
 ## Requirements
@@ -25,7 +25,9 @@ These configuration files use NetApp cloud manager terraform provider and cloud 
 4. Host machine (any OS supported by Terraform)
 
 ## Provider documentation
-The documentation is available at: https://registry.terraform.io/providers/NetApp/netapp-cloudmanager/latest/docs
+The documentation of Terraform provider for Cloud Manager is available at: https://registry.terraform.io/providers/NetApp/netapp-cloudmanager/latest/docs
+
+The documentation of Terraform provider for AzureRM is available at: https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs
 
 ### Controlling the provider version
 Note that you can also control the provider version. This is controlled by a required_providers block in your Terraform configuration.
@@ -43,34 +45,25 @@ terraform {
 }
 ```
 
+```
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "=2.81.0"
+    }
+  }
+}
+```
+
 Read more on provider version control.
 
 
-## Running Specific Modules
+## Implementation
 
-Here's a link to each specific module's implementation process:
+Detailed Steps can be found at: https://docs.netapp.com/us-en/netapp-solutions_dhruv_cloud_volumes_tf/automation/cloud_volumes_terraform.html
 
-### AWS
-
-***AWS CVO Single Node Deployment:*** [aws/cvo_single_node_deployment/README.md](aws/cvo_single_node_deployment/README.md)
-
-***AWS CVO HA Deployment:*** [aws/cvo_ha_deployment/README.md](aws/cvo_ha_deployment/README.md)
-
-***AWS FSx Deployment:*** [aws/fsx_deployment/README.md](aws/fsx_deployment/README.md)
-
-### Azure
-
-***ANF Deployment:*** [azure/anf/README.md](azure/anf/README.md)
-
-***ANF Data Protection:*** [azure/anf_data_protection/README.md](azure/anf_data_protection/README.md)
-
-***ANF Dual Protocol:*** [azure/anf_dual_protocol/README.md](azure/anf_dual_protocol/README.md)
-
-***ANF Volume from Snapshot:*** [azure/anf_dual_protocol/README.md](azure/anf_dual_protocol/README.md)
-
-***Azure CVO Single Node Deployment:*** [azure/cvo_single_node_deployment/README.md](azure/cvo_single_node_deployment/README.md)
-
-***Azure CVO HA Deployment:*** [azure/cvo_ha_deployment/README.md](azure/cvo_ha_deployment/README.md)
+For running specific modules, refer to the READMEs available in the respective modules.
 
 ## Author Information
 NetApp Solutions Engineering Team

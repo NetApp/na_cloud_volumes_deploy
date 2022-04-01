@@ -6,7 +6,7 @@ By accessing, downloading, installing or using the content in this repository, y
 
 Note that there are certain restrictions around producing and/or sharing any derivative works with the content in this repository. Please make sure you read the terms of the License before using the content. If you do not agree to all of the terms, do not access, download or use the content in this repository.
 
-Copyright: 2021 NetApp Inc.  
+Copyright: 2022 NetApp Inc.  
 
 
 ## Terraform Template for Azure Netapp Files (ANF)
@@ -72,11 +72,12 @@ In order to run the template:
 
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
    
-    ```terraform plan -target="module.anf" -var-file="vars/azure_anf.tfvars"```
+   ```cd anf```
+    ```terraform plan```
 
 8. Run the deployment
    
-    ```terraform apply -target="module.anf" -var-file="vars/azure_anf.tfvars"```
+    ```terraform apply"```
 
 To delete the deployment
 
