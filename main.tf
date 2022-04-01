@@ -1,6 +1,7 @@
 module "anf" {
     source = ".//azure/anf"
 
+    #anf volume details
     az_location = var.az_location
     az_prefix = var.az_prefix
     az_vnet_address_space = var.az_vnet_address_space
@@ -20,38 +21,45 @@ module "anf" {
 module "anf_data_protection" {
     source = ".//azure/anf_data_protection"
 
-    az_location = var.az_location
-    az_alt_location = var.az_alt_location
+    #general volume details
     az_prefix = var.az_prefix
-    az_vnet_primary_address_space = var.az_vnet_primary_address_space
-    az_vnet_secondary_address_space = var.az_vnet_secondary_address_space
-    az_subnet_primary_address_prefix = var.az_subnet_primary_address_prefix
-    az_subnet_secondary_address_prefix = var.az_subnet_secondary_address_prefix
-    az_volume_path_primary = var.az_volume_path_primary
-    az_volume_path_secondary = var.az_volume_path_secondary
-    az_capacity_pool_size_primary = var.az_capacity_pool_size_primary
-    az_capacity_pool_size_secondary = var.az_capacity_pool_size_secondary
-    az_vnet_primary_creation_bool = var.az_vnet_primary_creation_bool
-    az_vnet_secondary_creation_bool = var.az_vnet_secondary_creation_bool
-    az_subnet_primary_creation_bool = var.az_subnet_primary_creation_bool
-    az_subnet_secondary_creation_bool = var.az_subnet_secondary_creation_bool
-    az_primary_subnet_id_for_anf_vol = var.az_primary_subnet_id_for_anf_vol
-    az_secondary_subnet_id_for_anf_vol = var.az_secondary_subnet_id_for_anf_vol
-    az_netapp_pool_service_level_primary = var.az_netapp_pool_service_level_primary
-    az_netapp_pool_service_level_secondary = var.az_netapp_pool_service_level_secondary
-    az_netapp_vol_service_level_primary = var.az_netapp_vol_service_level_primary
-    az_netapp_vol_service_level_secondary = var.az_netapp_vol_service_level_secondary
-    az_netapp_vol_protocol_primary = var.az_netapp_vol_protocol_primary
-    az_netapp_vol_protocol_secondary = var.az_netapp_vol_protocol_secondary
-    az_netapp_vol_storage_quota_primary = var.az_netapp_vol_storage_quota_primary
-    az_netapp_vol_storage_quota_secondary = var.az_netapp_vol_storage_quota_secondary
     az_dp_replication_frequency = var.az_dp_replication_frequency
 
+
+    #primary volume details
+    az_location = var.az_location
+    az_vnet_primary_address_space = var.az_vnet_primary_address_space
+    az_subnet_primary_address_prefix = var.az_subnet_primary_address_prefix
+    az_volume_path_primary = var.az_volume_path_primary
+    az_capacity_pool_size_primary = var.az_capacity_pool_size_primary
+    az_vnet_primary_creation_bool = var.az_vnet_primary_creation_bool
+    az_subnet_primary_creation_bool = var.az_subnet_primary_creation_bool
+    az_primary_subnet_id_for_anf_vol = var.az_primary_subnet_id_for_anf_vol
+    az_netapp_pool_service_level_primary = var.az_netapp_pool_service_level_primary
+    az_netapp_vol_service_level_primary = var.az_netapp_vol_service_level_primary
+    az_netapp_vol_protocol_primary = var.az_netapp_vol_protocol_primary
+    az_netapp_vol_storage_quota_primary = var.az_netapp_vol_storage_quota_primary
+
+    #secondary volume details
+    az_alt_location = var.az_alt_location
+    az_vnet_secondary_address_space = var.az_vnet_secondary_address_space
+    az_subnet_secondary_address_prefix = var.az_subnet_secondary_address_prefix
+    az_volume_path_secondary = var.az_volume_path_secondary
+    az_capacity_pool_size_secondary = var.az_capacity_pool_size_secondary
+    az_vnet_secondary_creation_bool = var.az_vnet_secondary_creation_bool
+    az_subnet_secondary_creation_bool = var.az_subnet_secondary_creation_bool
+    az_secondary_subnet_id_for_anf_vol = var.az_secondary_subnet_id_for_anf_vol
+    az_netapp_pool_service_level_secondary = var.az_netapp_pool_service_level_secondary
+    az_netapp_vol_service_level_secondary = var.az_netapp_vol_service_level_secondary
+    az_netapp_vol_protocol_secondary = var.az_netapp_vol_protocol_secondary
+    az_netapp_vol_storage_quota_secondary = var.az_netapp_vol_storage_quota_secondary
+    
 }
 
 module "anf_dual_protocol" {
     source = ".//azure/anf_dual_protocol"
 
+    #anf volume details
     az_location = var.az_location
     az_prefix = var.az_prefix
     az_vnet_address_space = var.az_vnet_address_space
@@ -66,6 +74,8 @@ module "anf_dual_protocol" {
     az_netapp_vol_protocol1 = var.az_netapp_vol_protocol1
     az_netapp_vol_protocol2 = var.az_netapp_vol_protocol2
     az_netapp_vol_storage_quota = var.az_netapp_vol_storage_quota
+    
+    #smb server details
     az_smb_server_username = var.az_smb_server_username
     az_smb_server_password = var.az_smb_server_password
     az_smb_server_name = var.az_smb_server_name
@@ -75,6 +85,7 @@ module "anf_dual_protocol" {
 module "anf_volume_from_snapshot" {
     source = ".//azure/anf_volume_from_snapshot"
 
+    #anf volume details
     az_location = var.az_location
     az_prefix = var.az_prefix
     az_vnet_address_space = var.az_vnet_address_space
@@ -94,7 +105,11 @@ module "anf_volume_from_snapshot" {
 
 module "az_cvo_single_node_deployment" {
     source = ".//azure/cvo_single_node_deployment"
+
+    #refresh token
     refresh_token = var.refresh_token
+
+    #connector details
     az_connector_name = var.az_connector_name
     az_connector_location = var.az_connector_location
     az_connector_subscription_id = var.az_connector_subscription_id
@@ -107,9 +122,13 @@ module "az_cvo_single_node_deployment" {
     az_connector_account_id = var.az_connector_account_id
     az_connector_admin_password = var.az_connector_admin_password
     az_connector_admin_username = var.az_connector_admin_username
+    
+    #azure service principal credentials
     az_tenant_id = var.az_tenant_id
     az_application_id = var.az_application_id
     az_application_key = var.az_application_key
+    
+    #cvo details
     az_cvo_name = var.az_cvo_name
     az_cvo_location = var.az_cvo_location
     az_cvo_subnet_id = var.az_cvo_subnet_id
@@ -130,7 +149,10 @@ module "az_cvo_single_node_deployment" {
 module "az_cvo_ha_deployment" {
     source = ".//azure/cvo_ha_deployment"
 
+    #refresh token
     refresh_token = var.refresh_token
+
+    #connector details
     az_connector_name = var.az_connector_name
     az_connector_location = var.az_connector_location
     az_connector_subscription_id = var.az_connector_subscription_id
@@ -143,9 +165,13 @@ module "az_cvo_ha_deployment" {
     az_connector_account_id = var.az_connector_account_id
     az_connector_admin_password = var.az_connector_admin_password
     az_connector_admin_username = var.az_connector_admin_username
+
+    #azure service principal credentials
     az_tenant_id = var.az_tenant_id
     az_application_id = var.az_application_id
     az_application_key = var.az_application_key
+
+    #cvo details
     az_cvo_name = var.az_cvo_name
     az_cvo_location = var.az_cvo_location
     az_cvo_subnet_id = var.az_cvo_subnet_id
@@ -277,8 +303,4 @@ module "aws_fsx" {
     fsx_cloudmanager_aws_credential_name = var.fsx_cloudmanager_aws_credential_name
 
 }
-/*
-module "gcp_cvs" {
-    source = ".//gcp/gcp_cvs"
-    gcp_cvs_create = local.gcp_cvs_create
-}*/
+

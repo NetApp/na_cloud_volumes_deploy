@@ -1,3 +1,4 @@
+/*
 #refresh token
 refresh_token = "<refresh_token>"
 
@@ -28,3 +29,4 @@ fsx_throughput_capacity = "<thoughput_capacity>"
 fsx_storage_capacity_size = "<storage_capacity_size>"
 fsx_storage_capacity_size_unit = "<storage_capacity_size_unit>"
 fsx_cloudmanager_aws_credential_name = "<fsx_cloudmanager_aws_credential_name>"
+*/

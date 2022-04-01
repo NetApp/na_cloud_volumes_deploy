@@ -7,6 +7,7 @@ aws_connector_deploy_bool = true
 #if aws_connector_deploy_bool is set to false
 aws_connector_client_id = "<connector_client_id>"
 
+/*
 #if aws_connector_deploy_bool is set to true
 aws_connector_name = "<aws_connector_name>"
 aws_connector_region = "<aws_region>"
@@ -36,3 +37,4 @@ cvo_route_table_ids = ["<route_table_ids"]
 cvo_vpc_id = "<vpc_id>"
 cvo_svm_password = "<cvo_svm_password>"
 cvo_license_type = "<license_type>"
+*/

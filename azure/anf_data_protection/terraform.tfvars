@@ -1,4 +1,4 @@
-az_location = "East US 2"
+/*az_location = "East US 2"
 az_prefix = "example"
 az_vnet_primary_address_space = "10.0.0.0/16"
 az_vnet_secondary_address_space = "10.0.0.0/16"
@@ -22,3 +22,4 @@ az_netapp_vol_protocol_primary = "NFSv4.1"
 az_netapp_vol_protocol_secondary = "NFSv4.1"
 az_netapp_vol_storage_quota_primary = 100
 az_netapp_vol_storage_quota_secondary = 100
+*/

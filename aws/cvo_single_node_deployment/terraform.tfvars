@@ -1,3 +1,4 @@
+/*
 #refresh token
 refresh_token = "<refresh_token>"
 
@@ -26,3 +27,4 @@ cvo_subnet_id = "<subnet_id>"
 cvo_vpc_id = "<vpc_id>"
 cvo_svm_password = "<cvo_svm_password>"
 cvo_writing_speed_state = "<writing_speed_state>"
+*/
