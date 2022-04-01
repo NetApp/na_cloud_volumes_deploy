@@ -54,13 +54,13 @@ In order to run the template:
 
 2. Navigate to the desired folder
    
-    ```cd na_cloud_volumes_deploy\cvo_ha_deployment```
+    ```cd na_cloud_volumes_deploy/cvo_ha_deployment```
 
 3. Login to your Azure CLI (Azure CLI must be installed). 
    
     ```az login```
 
-4. Update the variables in ```vars\azure_cvo_ha_deployment.tfvars```.  
+4. Update the variables in ```vars/azure_cvo_ha_deployment.tfvars```.  
       
 5. Initialize the Terraform repository to install all the pre-requisites and prepare for deployment.
    
