@@ -7,39 +7,40 @@ Terraform Documentation: https://registry.terraform.io/providers/NetApp/netapp-c
 In order to run the template:
 1. Clone the repository.
     ```
-    git clone <repo-name>
+    git clone https://github.com/NetApp-Automation/na_cloud_volumes_automation.git
     ```
 2. Navigate to the desired folder
     ```
-    cd na_cloud_volumes_deploy/
+    cd na_cloud_volumes_automation/aws/cvo_ha_deployment
     ```
 3. Configure AWS credentials from the CLI.
     ```
     aws configure
-
-    > AWS Access Key ID [None]: accesskey
-    > AWS Secret Access Key [None]: secretkey
-    > Default region name [None]: us-west-2
-    > Default output format [None]:
     ```
+
+    - AWS Access Key ID [None]: accesskey
+    - AWS Secret Access Key [None]: secretkey
+    - Default region name [None]: us-west-2
+    - Default output format [None]: json
+    
 4. Update the variable values in ```vars/aws_cvo_ha_deployment.tfvars```. 
       + You can choose to deploy the connector by setting the variable "aws_connector_deploy_bool" value to true/false.
 
 5. Initialize the Terraform repository to install all the pre-requisites and prepare for deployment.
-      ```
-      terraform init
-      ```
+    ```
+    terraform init
+    ```
 6. Verify the terraform files using terraform validate command.
     ```
     terraform validate
     ```
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
     ```
-    terraform plan -target="module.aws_ha" -var-file="vars/aws_cvo_ha_deployment.tfvars"
+    terraform plan
     ```
 8. Run the deployment
     ```
-    terraform apply -target="module.aws_ha" -var-file="vars/aws_cvo_ha_deployment.tfvars"
+    terraform apply
     ```
 
 To delete the deployment
