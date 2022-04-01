@@ -48,11 +48,11 @@ Read more on provider version control.
 In order to run the template:
 1. Clone the repository.
    
-    ```git clone <repo-name>```
+    ```git clone https://github.com/NetApp-Automation/na_cloud_volumes_automation.git```
 
 2. Navigate to the desired folder
    
-    ```cd na_cloud_volumes_deploy```
+    ```cd na_cloud_volumes_deploy\anf_data_protection```
 
 3. Login to your Azure CLI (Azure CLI must be installed).
    
@@ -76,7 +76,7 @@ In order to run the template:
 
 8. Run the deployment
    
-    ```terraform apply -target="module.anf_data_protection" -var-file="vars/azure_anf_data_protection.tfvars```
+    ```terraform apply```
 
 To delete the deployment
 

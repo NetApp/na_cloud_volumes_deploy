@@ -50,17 +50,18 @@ Read more on provider version control.
 In order to run the template:
 1. Clone the repository.
    
-    ```git clone <repo-name>```
+    ```git clone https://github.com/NetApp-Automation/na_cloud_volumes_automation.git```
 
 2. Navigate to the desired folder
    
-    ```cd na_cloud_volumes_deploy```
+    ```cd na_cloud_volumes_deploy\cvo_ha_deployment```
 
 3. Login to your Azure CLI (Azure CLI must be installed). 
    
     ```az login```
 
-4. Update the variables in ```vars\azure_cvo_ha_deployment.tfvars```.     
+4. Update the variables in ```vars\azure_cvo_ha_deployment.tfvars```.  
+      
 5. Initialize the Terraform repository to install all the pre-requisites and prepare for deployment.
    
     ```terraform init```
@@ -71,11 +72,11 @@ In order to run the template:
 
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
    
-    ```terraform plan -target="module.az_cvo_ha_deployment" -var-file="vars\azure_cvo_ha_deployment.tfvars"```
+    ```terraform plan```
 
 8. Run the deployment
    
-    ```terraform apply -target="module.az_cvo_ha_deployment" -var-file="vars\azure_cvo_ha_deployment.tfvars"```
+    ```terraform apply```
 
 To delete the deployment
 
