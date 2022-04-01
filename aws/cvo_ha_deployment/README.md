@@ -11,7 +11,7 @@ In order to run the template:
     ```
 2. Navigate to the desired folder
     ```
-    cd na_cvo_deploy/aws/cvo_ha_deployment/
+    cd na_cloud_volumes_deploy/
     ```
 3. Configure AWS credentials from the CLI.
     ```
