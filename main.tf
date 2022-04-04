@@ -304,3 +304,14 @@ module "aws_fsx" {
 
 }
 
+module gcp_single_node {
+
+}
+
+module gcp_ha {
+
+}
+
+module gcp_cvs_volume {
+    
+}
