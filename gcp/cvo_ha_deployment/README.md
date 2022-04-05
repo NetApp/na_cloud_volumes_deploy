@@ -43,42 +43,48 @@ To delete the deployment
 ## Recipies:
 
 ### Connector  
-This section of the template will deploy a NetApp AWS connector instance for CVO deployment.
+This section of the template will deploy a NetApp GCP connector instance for CVO deployment.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `aws_connector_deploy_bool ` | Bool | (Required) Check for Connector deployment.  |
-| `aws_connector_name` | String | (Required) The name of the Cloud Manager Connector. |
-| `aws_connector_region` | String | (Required) The region where the Cloud Manager Connector will be created. |
-| `aws_connector_key_name` | String | (Required) The name of the key pair to use for the Connector instance. |
-| `aws_connector_company` | String | (Required) The name of the company of the user. |
-| `aws_connector_instance_type` | String | (Required) The type of instance (for example, t3.xlarge). At least 4 CPU and 16 GB of memory are required. |
-| `aws_connector_subnet_id` | String | (Required) The ID of the subnet for the instance. |
-| `aws_connector_security_group_id` | String | (Required) The ID of the security group for the instance, multiple security groups can be provided seperated by ','. |
-| `aws_connector_iam_instance_profile_name` | String | (Required) The name of the instance profile for the Connector. |
-| `aws_connector_account_id` | String | (Optional) The NetApp account ID that the Connector will be associated with. If not provided, Cloud Manager uses the first account. If no account exists, Cloud Manager creates a new account. You can find the account ID in the account tab of Cloud Manager at https://cloudmanager.netapp.com. |
-| `aws_connector_public_ip_bool` | Bool | (Optional)  Indicates whether to associate a public IP address to the instance. If not provided, the association will be done based on the subnet's configuration. |
+| `gcp_connector_deploy_bool ` | Bool | (Required) Check for Connector deployment.  |
+| `gcp_connector_name` | String | (Required) The name of the Cloud Manager Connector. |
+| `gcp_connector_project_id` | String | (Required) The GCP project_id where the connector will be created. |
+| `gcp_connector_zone` | String | (Required) The GCP zone where the Connector will be created. |
+| `gcp_connector_company` | String | (Required) The name of the company of the user. |
+| `gcp_connector_service_account_email` | String | (Required) The email of the service_account for the connector instance. This service account is used to allow the Connector to create Cloud Volume ONTAP. |
+| `gcp_connector_service_account_path` | String | (Required) The local path of the service_account JSON file for GCP authorization purposes. This service account is used to create the Connector in GCP.  |
+| `gcp_connector_account_id` | String | (Optional) The NetApp account ID that the Connector will be associated with. If not provided, Cloud Manager uses the first account. If no account exists, Cloud Manager creates a new account. You can find the account ID in the account tab of Cloud Manager at https://cloudmanager.netapp.com. |
 
 ### HA Pair
-This template will deploy NetApp CVO instances in HA Pair as per the designated AWS subnet. As part of this process, an IAM EC2 Role will be used to provide the CVO instances with the correct credentials and security policy based on the sizing and design choices in the Terraform variables.
+This template will deploy NetApp CVO instances in HA Pair as per the designated GCP VPC Networks. 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `cvo_is_ha` | Bool | (Optional) Indicate whether the working environment is an HA pair or not [true, false]. The default is false. |
-| `cvo_name ` | String | (Required) The name of the Cloud Volumes ONTAP working environment. |
-| `cvo_region` | String | (Required) The region where the working environment will be created. |
-| `cvo_node1_subnet_id` | String | (Required) The subnet id where the first node will be created. |
-| `cvo_node2_subnet_id` | String | (Required) The subnet id where the second node will be created. |
-| `cvo_vpc_id` | String | (Optional) The VPC ID where the working environment will be created. If this argument isn't provided, the VPC will be calculated by using the provided subnet ID. |
-| `cvo_svm_password` | String | (Required) The admin password for Cloud Volumes ONTAP. |
-| `cvo_failover_mode` | String | (Optional) For HA, the failover mode for the HA pair: ['PrivateIP', 'FloatingIP']. 'PrivateIP' is for a single availability zone and 'FloatingIP' is for multiple availability zones. |
-| `cvo_mediator_subnet_id` | String | (Optional) For HA, the subnet ID of the mediator. |
-| `cvo_mediator_key_pair_name` | String | (Optional) For HA, the key pair name for the mediator instance. |
-| `cvo_cluster_floating_ip` | String | (Optional) For HA FloatingIP, the cluster management floating IP address. |
-| `cvo_data_floating_ip` | String | (Optional) For HA FloatingIP, the data floating IP address. |
-| `cvo_data_floating_ip2` | String | (Optional) For HA FloatingIP, the data floating IP address. |
-| `cvo_svm_floating_ip` | String | (Optional) For HA FloatingIP, the SVM management floating IP address. |
-| `cvo_route_table_ids` | List | (Optional) For HA FloatingIP, the list of route table IDs that will be updated with the floating IPs. |
+| `gcp_cvo_is_ha` | Bool | (Optional) Indicate whether the working environment is an HA pair or not [true, false]. The default is false. |
+| `gcp_cvo_name ` | String | (Required) The name of the Cloud Volumes ONTAP working environment. |
+| `gcp_cvo_project_id` | String | (Required) The ID of the GCP project. |
+| `gcp_cvo_zone` | String | (Required) The zone of the region where the working environment will be created. |
+| `gcp_cvo_node1_zone` | String | (Optional) Zone for node 1. |
+| `gcp_cvo_node2_zone` | String | (Optional) Zone for node 2. |
+| `gcp_cvo_mediator_zone` | String | (Optional) Zone for mediator. |
+| `gcp_cvo_vpc_id` | String | (Optional) The name of the VPC. |
+| `gcp_cvo_subnet_id` | String | (Optional) The name of the subnet for Cloud Volumes ONTAP. The default is: 'default'. |
+| `gcp_cvo_vpc0_node_and_data_connectivity` | String | (Optional) VPC path for nic1, required for node and data connectivity. If using shared VPC, netwrok_project_id must be provided. |
+| `gcp_cvo_vpc1_cluster_connectivity` | String | (Optional) VPC path for nic2, required for cluster connectivity. |
+| `gcp_cvo_vpc2_ha_connectivity` | String | (Optional) VPC path for nic3, required for HA connectivity. |
+| `gcp_cvo_vpc3_data_replication` | String | (Optional) VPC path for nic4, required for data replication. |
+| `gcp_cvo_subnet0_node_and_data_connectivity` | String | (Optional) Subnet path for nic1, requered for node and data connectivity. If using shared VPC, netwrok_project_id must be provided. |
+| `gcp_cvo_subnet1_cluster_connectivity` | String | (Optional) Subnet path for nic2, required for cluster connectivity. |
+| `gcp_cvo_subnet2_ha_connectivity` | String | (Optional) Subnet path for nic3, required for HA connectivity. |
+| `gcp_cvo_subnet3_data_replication` | String | (Optional) Subnet path for nic4, required for data replication. |
+| `gcp_cvo_gcp_service_account` | String | (Required) The gcp_service_account email in order to enable tiering of cold data to Google Cloud Storage. |
+| `gcp_cvo_svm_password` | String | (Required) The admin password for Cloud Volumes ONTAP. |
+| `gcp_cvo_workspace_id` | String | (Optional) The ID of the Cloud Manager workspace where you want to deploy Cloud Volumes ONTAP. If not provided, Cloud Manager uses the first workspace. You can find the ID from the Workspace tab on https://cloudmanager.netapp.com. |
+| `gcp_cvo_license_type` | String | (Optional) The type of license to use. For single node: ['capacity-paygo', 'gcp-cot-explore-paygo', 'gcp-cot-standard-paygo', 'gcp-cot-premium-paygo', 'gcp-cot-premium-byol'], For HA: ['ha-capacity-paygo', 'gcp-ha-cot-explore-paygo', 'gcp-ha-cot-standard-paygo', 'gcp-ha-cot-premium-paygo', 'gcp-ha-cot-premium-byol']. The default is 'capacity-paygo' for single node, and 'ha-capacity-paygo'for HA. |
+| `gcp_cvo_capacity_package_name` | String | (Optional) The capacity package name: ['Essential', 'Professional', 'Freemium']. Default is 'Essential'. |
+| `gcp_cvo_gcp_volume_size` | String | (Optional) The GCP volume size for the first data aggregate. For GB, the unit can be: [100 or 500]. For TB, the unit can be: [1,2,4,8]. The default is '1' . |
+| `gcp_cvo_gcp_volume_size_unit` | String | (Optional) ['GB' or 'TB']. The default is 'TB'. |
 
 
 ## License
