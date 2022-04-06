@@ -76,7 +76,7 @@ In order to run the template:
 
 8. Run the deployment
 
-    ```terraform apply"```
+    ```terraform apply```
 
 To delete the deployment
 

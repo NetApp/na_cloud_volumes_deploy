@@ -72,7 +72,7 @@ In order to run the template:
 
 7. Make a dry run of the configuration to get a preview of all the changes expected by the deployment.
 
-    ```terraform plan"```
+    ```terraform plan```
 
 8. Run the deployment
 
