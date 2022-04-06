@@ -53,7 +53,7 @@ module "anf_data_protection" {
     az_netapp_vol_service_level_secondary = var.az_netapp_vol_service_level_secondary
     az_netapp_vol_protocol_secondary = var.az_netapp_vol_protocol_secondary
     az_netapp_vol_storage_quota_secondary = var.az_netapp_vol_storage_quota_secondary
-    
+
 }
 
 module "anf_dual_protocol" {
@@ -74,7 +74,7 @@ module "anf_dual_protocol" {
     az_netapp_vol_protocol1 = var.az_netapp_vol_protocol1
     az_netapp_vol_protocol2 = var.az_netapp_vol_protocol2
     az_netapp_vol_storage_quota = var.az_netapp_vol_storage_quota
-    
+
     #smb server details
     az_smb_server_username = var.az_smb_server_username
     az_smb_server_password = var.az_smb_server_password
@@ -122,12 +122,12 @@ module "az_cvo_single_node_deployment" {
     az_connector_account_id = var.az_connector_account_id
     az_connector_admin_password = var.az_connector_admin_password
     az_connector_admin_username = var.az_connector_admin_username
-    
+
     #azure service principal credentials
     az_tenant_id = var.az_tenant_id
     az_application_id = var.az_application_id
     az_application_key = var.az_application_key
-    
+
     #cvo details
     az_cvo_name = var.az_cvo_name
     az_cvo_location = var.az_cvo_location
@@ -304,7 +304,8 @@ module "aws_fsx" {
 
 }
 
-module gcp_single_node {
+
+module "gcp_single_node" {
     source = ".//gcp/cvo_single_node_deployment"
 
     #refresh token
@@ -322,7 +323,7 @@ module gcp_single_node {
     gcp_connector_zone = var.gcp_connector_zone
     gcp_connector_company = var.gcp_connector_company
     gcp_connector_service_account_email = var.gcp_connector_service_account_email
-    gcp_connector_service_account_path = var.gcp_connector_service_account_path 
+    gcp_connector_service_account_path = var.gcp_connector_service_account_path
     gcp_connector_account_id = var.gcp_connector_account_id
 
     #cvo details
@@ -337,7 +338,7 @@ module gcp_single_node {
 
 }
 
-module gcp_ha {
+module "gcp_ha" {
     source = ".//gcp/cvo_ha_deployment"
 
     #refresh token
@@ -355,7 +356,7 @@ module gcp_ha {
     gcp_connector_zone = var.gcp_connector_zone
     gcp_connector_company = var.gcp_connector_company
     gcp_connector_service_account_email = var.gcp_connector_service_account_email
-    gcp_connector_service_account_path = var.gcp_connector_service_account_path 
+    gcp_connector_service_account_path = var.gcp_connector_service_account_path
     gcp_connector_account_id = var.gcp_connector_account_id
 
     #cvo details
@@ -386,6 +387,18 @@ module gcp_ha {
 
 }
 
-module gcp_cvs_volume {
-    
+module "gcp_cvs_volume" {
+    source = ".//gcp/cvs_volume"
+
+    #cvs details
+    gcp_cvs_name = var.gcp_cvs_name
+    gcp_cvs_project_id = var.gcp_cvs_project_id
+    gcp_cvs_gcp_service_account_path = var.gcp_cvs_gcp_service_account_path
+    gcp_cvs_region = var.gcp_cvs_region
+
+    gcp_cvs_network = var.gcp_cvs_network
+    gcp_cvs_size = var.gcp_cvs_size
+    gcp_cvs_volume_path = var.gcp_cvs_volume_path
+    gcp_cvs_protocol_types = var.gcp_cvs_protocol_types
+
 }
