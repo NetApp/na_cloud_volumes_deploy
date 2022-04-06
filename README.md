@@ -16,12 +16,12 @@ These configuration files use NetApp cloud manager terraform provider and cloud 
 ## Folder Contents
 **AWS:** This folder contains various deployment and configuration scenarios for NetApp Cloud Volumes on AWS.  
 **Azure:** This folder contains various deployment and configuration scenarios for NetApp Cloud Volumes on Microsoft Azure.  
-
+**GCP:** This folder contains various deployment and configuration scenarios for NetApp Cloud Volumes on Google Cloud Platform.
 
 ## Requirements
 1. Terraform >= 0.13
 2. Cloud Manager Account
-3. Cloud Provider Account – AWS, Azure
+3. Cloud Provider Account – AWS, Azure, GCP
 4. Host machine (any OS supported by Terraform)
 
 ## Provider documentation
@@ -29,11 +29,14 @@ The documentation of Terraform provider for Cloud Manager is available at: htt
 
 The documentation of Terraform provider for AzureRM is available at: https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs
 
+The documentation of Terraform provider for NetApp GCP is available at: https://registry.terraform.io/providers/NetApp/netapp-gcp/latest/docs
+
 ### Controlling the provider version
 Note that you can also control the provider version. This is controlled by a required_providers block in your Terraform configuration.
 
 The syntax is as follows:
 
+- Cloudmanager Terraform Provider
 ```
 terraform {
   required_providers {
@@ -45,6 +48,7 @@ terraform {
 }
 ```
 
+- Azure Terraform Provider
 ```
 terraform {
   required_providers {
@@ -55,9 +59,17 @@ terraform {
   }
 }
 ```
-
-Read more on provider version control.
-
+- NetApp GCP provider
+```
+terraform {
+  required_providers {
+    netapp-gcp = {
+      source = "NetApp/netapp-gcp"
+      version = "22.3.0"
+    }
+  }
+}
+```
 
 ## Implementation
 
